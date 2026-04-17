@@ -244,7 +244,8 @@ const HlavniKalkulackaPage = () => {
     const totalPrijem1 = data.prijemMzda1 + data.prijemDuchod1 + data.prijemDalsi1;
     const totalPrijem2 = data.prijemMzda2 + data.prijemDuchod2 + data.prijemDalsi2;
 
-    const pocetVyzD1 = data.spolecneDeti + data.vyzivovaneOsoby1;
+    const spolecneDetiD1 = activeTab === 'manzele' ? data.spolecneDeti : 0;
+    const pocetVyzD1 = spolecneDetiD1 + data.vyzivovaneOsoby1;
 
     // --- List 1: Exekuce (Jednotlivec 1) ---
     const ex = calculateResult({
@@ -418,6 +419,7 @@ const HlavniKalkulackaPage = () => {
             <aside className="lg:col-span-5 space-y-4 print:hidden">
               
               {/* SEKCE 1: RODINA (SPOLEČNÉ ÚDAJE) */}
+              {activeTab === 'manzele' && (
               <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3 border-t-4 border-t-indigo-400">
                 <h3 className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-1 flex items-center gap-2">
                   <Users size={14}/> {activeTab === 'manzele' ? 'Společná situace rodiny' : 'Rodinná situace'}
@@ -441,6 +443,7 @@ const HlavniKalkulackaPage = () => {
                   </div>
                 </div>
               </div>
+              )}
 
               {/* SEKCE 2: DLUŽNÍK 1 */}
               <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3 border-t-4 border-t-blue-400">
@@ -485,7 +488,7 @@ const HlavniKalkulackaPage = () => {
                     <Tooltip text="Pokud na některou z osob (např. dítě) aktuálně probíhá exekuce pro výživné, tato osoba se vám do nezabavitelného minima nezapočítává. Zadejte jejich počet.">
                        <label className="block text-[10px] font-bold text-amber-700 mb-1 w-fit cursor-help border-b border-dotted border-amber-600">Z toho s výkonem výž.</label>
                     </Tooltip>
-                    <input type="number" name="osobySVykonemProVyzivne1" value={data.osobySVykonemProVyzivne1} onChange={handleInputChange} max={data.spolecneDeti + data.vyzivovaneOsoby1 + (data.maManzelaPartnera1 ? 1 : 0)} className="w-full p-2 bg-amber-50 border border-amber-200 rounded-lg font-bold text-amber-900 text-sm" />
+                    <input type="number" name="osobySVykonemProVyzivne1" value={data.osobySVykonemProVyzivne1} onChange={handleInputChange} max={(activeTab === 'manzele' ? data.spolecneDeti : 0) + data.vyzivovaneOsoby1 + (data.maManzelaPartnera1 ? 1 : 0)} className="w-full p-2 bg-amber-50 border border-amber-200 rounded-lg font-bold text-amber-900 text-sm" />
                   </div>
                 </div>
 
